@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éléa Parache · Portfolio</title>
+<meta name="description" content="Éléa Parache, élève ingénieure en intelligence artificielle à l'ESAIP. Expériences, projets, engagements et CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calme, nocturne, précis. Une ingénieure IA qui regarde les étoiles.
+   IDEA: une fenêtre d'observation (navigateur / oculaire) ouverte sur un ciel de nuit.
+   PICTURE: la fenêtre du hero, ciel étoilé, titre lumineux.
+   COLOUR and TYPE: noir bleuté profond, blanc lunaire, gris brume ; Inter Tight + Instrument Serif italique.
+   LAYOUT: nav en pilule centrée, une colonne de 1100px, sections aérées, cartes d'expérience en deux colonnes. */
+:root{color-scheme:dark;--bg:#07080b;--panel:#0e1015;--line:rgba(255,255,255,.08);--ink:#ecedf0;--mute:#8d909a;--dim:#5b5e67;--glow:rgba(190,205,255,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1}
+a{color:inherit}
+em.s,.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:18px max(4vw,16px);background:linear-gradient(var(--bg) 40%,transparent)}
+.who{font-weight:500;line-height:1.25;text-decoration:none}.who small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.pill{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(30,32,38,.75);border:1px solid var(--line);backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.pill a{position:relative;padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap;transition:color .2s,background .2s}
+.pill a:hover{color:var(--ink)}
+.pill a[aria-current=page]{color:var(--ink);background:rgba(255,255,255,.07)}
+.pill a[aria-current=page]::before{content:"";position:absolute;left:50%;top:-6px;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--ink);box-shadow:0 0 10px var(--glow)}
+.ext{display:flex;justify-content:flex-end;gap:22px;font-size:14px;font-weight:500}
+.ext a{text-decoration:none;white-space:nowrap;padding:10px 0}.ext a:hover{color:#fff;text-shadow:0 0 12px var(--glow)}
+a:focus-visible{outline:2px solid #c9d3ff;outline-offset:3px;border-radius:8px}
+
+main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
+.view[hidden]{display:none}
+section{padding:clamp(48px,7vw,96px) 0 0}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:500;letter-spacing:-.02em;margin:0 0 28px;text-wrap:balance}
+h3{font-size:20px;font-weight:500;margin:0 0 6px;letter-spacing:-.01em}
+h4{font-size:14px;font-weight:500;color:var(--mute);margin:22px 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+.mute{color:var(--mute)}
+
+/* hero window */
+.win{margin-top:24px;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,#0d0f15,#08090c);box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.6) inset;overflow:hidden}
+.bar{height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;background:linear-gradient(180deg,#9c9ea4,#5d5f65 60%,#45474c)}
+.bar i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+.bar span{margin-left:auto;font-size:12px;color:rgba(255,255,255,.75)}
+.scene{position:relative;min-height:clamp(420px,62vh,600px);padding:clamp(40px,7vw,90px) clamp(22px,6vw,80px) 40px;display:flex;flex-direction:column;justify-content:center}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-t{position:relative;font-size:clamp(36px,5.6vw,74px);line-height:1.02;font-weight:500;letter-spacing:-.035em;margin:0;color:#f4f5f7;text-shadow:0 0 24px rgba(255,255,255,.25),0 0 60px rgba(170,190,255,.15)}
+.hero-t.name{font-size:clamp(52px,10.5vw,136px);line-height:1;letter-spacing:-.03em}.hero-t.name em{letter-spacing:0}
+.hero-t em{background:linear-gradient(100deg,#fff 10%,#9aa0ad 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.hero-s{position:relative;align-self:flex-end;margin-top:clamp(28px,5vw,56px);max-width:420px;font-size:18px;line-height:1.45}
+.hero-s span{display:block;color:var(--mute)}
+.down{position:relative;align-self:center;margin-top:28px;color:var(--mute);font-size:24px;text-decoration:none;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:48px}
+.facts div{padding:22px 18px 22px 0}.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.facts b{display:block;font-size:24px;font-weight:500;letter-spacing:-.02em}.facts span{font-size:14px;color:var(--mute)}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,72px)}
+.about aside{color:var(--mute);font-size:15px}
+.lead{font-size:clamp(22px,2.4vw,28px);line-height:1.35;letter-spacing:-.01em;color:#f1f2f4;max-width:none}
+.quote{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:24px;line-height:1.35;color:#d9dce4;border-left:1px solid rgba(255,255,255,.25);padding-left:18px;margin:26px 0}
+
+/* timeline + skills */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.tl time{color:var(--mute);font-size:14px;white-space:nowrap;padding-top:2px}
+.tl b{font-weight:500;display:block}.tl span{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;padding:0;list-style:none}
+.chips li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;background:rgba(255,255,255,.02)}
+
+/* experiences */
+.intro{font-size:18px;color:var(--mute)}
+.xp{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:40px 0;border-top:1px solid var(--line)}
+.xp .meta{position:sticky;top:96px;align-self:start}
+.xp .n{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:44px;line-height:1;color:#cfd4e0;margin-bottom:14px}
+.xp .meta p{font-size:14px;color:var(--mute);margin:0 0 4px}
+.tag{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:999px;font-size:13px;color:#dfe3ee;background:rgba(160,175,230,.12);border:1px solid rgba(160,175,230,.2)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.card{padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:rgba(14,16,21,.75);backdrop-filter:blur(4px)}
+.card h4{margin-top:0;color:#dfe2ea}
+.card ul{margin:0;padding-left:18px}.card li{margin:0 0 8px;font-size:15px}.card li b{font-weight:500}
+.take{margin-top:22px;font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-size:22px;line-height:1.4;color:#d9dce4}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.grid3 .card p{font-size:15px;color:var(--mute);margin:8px 0 0}
+.grid3 .card small{color:var(--dim);font-size:13px}
+
+/* engagements */
+.eng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.eng .card{padding:26px}.eng .wide{grid-column:1/-1}.eng .wide .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.eng .wide .in{grid-template-columns:minmax(0,1fr)}}
+.eng .when{font-size:13px;color:#c9d0e6;letter-spacing:.01em}
+.eng h3{margin-top:8px}
+
+/* cv */
+.cv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:32px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(120% 140% at 0 0,rgba(140,160,230,.1),transparent 60%),rgba(14,16,21,.8)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#eef0f4;color:#0a0b0e;font-weight:500;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.2)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+
+footer{max-width:1100px;margin:80px auto 0;padding:28px max(4vw,16px) 40px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:var(--mute);font-size:14px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+
+@media(max-width:860px){
+  header{grid-template-columns:1fr auto;row-gap:10px}
+  .pill{grid-column:1/-1;grid-row:2;justify-self:center}
+  .about,.cols,.xp,.eng{grid-template-columns:minmax(0,1fr)}
+  .xp .meta{position:static}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .facts div:nth-child(3){padding-left:0;border-left:0}
+  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media(max-width:600px){
+  .who small{display:none}.ext{gap:14px;font-size:13px}
+  .pill a{padding:9px 12px;font-size:13px}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .hero-s{align-self:flex-start}
+  .scene{min-height:0;padding-top:110px}
+  .tl li{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.down{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="page">
+<header>
+  <a class="who" href="#qui-je-suis">Éléa Parache<small>Élève ingénieure IA</small></a>
+  <nav class="pill" aria-label="Sections">
+    <a href="#qui-je-suis">Qui je suis</a>
+    <a href="#experiences">Expériences</a>
+    <a href="#engagements">Engagements</a>
+  </nav>
+  <div class="ext">
+    <a href="https://www.linkedin.com/in/eleaparache" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/paracheelea" target="_blank" rel="noopener">GitHub ↗</a>
+    <a href="assets/CV_Elea_PARACHE.pdf" target="_blank" rel="noopener">CV ↗</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ QUI JE SUIS ============ -->
+<div class="view" id="v-qui-je-suis">
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i></div>
+    <div class="scene">
+      <h1 class="hero-t name">Éléa <em class="s">PARACHE</em></h1>
+      <p class="hero-s">Élève ingénieure en IA à l'ESAIP, basée à Angers.<span>Lauréate du challenge NVIDIA à Junction 2026.</span></p>
+      <a class="down" href="#a-propos" aria-label="Descendre vers la présentation">↓</a>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div><b>4e année</b><span>Cycle ingénieur, spécialité IA</span></div>
+    <div><b>980/990</b><span>TOEIC</span></div>
+    <div><b>Junction 2026</b><span>Lauréate du challenge NVIDIA</span></div>
+    <div><b>Juin à août 2027</b><span>Stage recherché en IA</span></div>
+  </div>
+
+  <section id="a-propos">
+    <div class="about">
+      <aside>
+        <h2>Qui je <em class="s">suis</em> ?</h2>
+        <p>Française, 4e année à l'ESAIP. Trilingue : français, anglais et espagnol. Un semestre en Finlande, un été en Bolivie.</p>
+        <p>Je cherche un stage en intelligence artificielle de juin à août 2027, de préférence dans un environnement international et anglophone.</p>
+      </aside>
+      <div>
+        <p class="lead">Plus jeune, j'étais très réservée. Mon univers, c'était les livres, les jeux vidéo et les appareils de mes grands-parents, que je configurais et réparais.</p>
+        <p>Le déclic est arrivé pendant mon stage de 3e chez Atos, aux côtés de mon père, ingénieur en informatique. Un développeur m'y a montré comment quelques formules de maths suffisaient à calculer la trajectoire d'un objet dans le jeu qu'il codait. J'ai compris que l'informatique n'était pas qu'une affaire de lignes de code : c'est un outil pour donner vie à des idées.</p>
+        <p>Aujourd'hui je me spécialise en intelligence artificielle. Je veux des missions qui ont du sens, dans la robotique d'assistance ou l'exploration spatiale.</p>
+        <p class="quote">Le spatial me ramène aux nuits passées avec mon père à regarder les étoiles dans son télescope.</p>
+        <p>Ma différence, c'est un profil hybride : une rigueur scientifique et une vraie créativité. Je peins, je dessine, je couds et je crochète, je construis des maquettes en bois. Concevoir un vêtement de A à Z ressemble à écrire un algorithme : visualiser le résultat, décomposer le problème, emboîter chaque étape avec rigueur.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cols">
+      <div>
+        <h2>Parcours</h2>
+        <ul class="tl">
+          <li><time>2025 – 2028</time><div><b>Cycle ingénieur, spécialité IA</b><span>ESAIP. Machine learning, deep learning, data engineering, traitement de l'image, optimisation multicritère, back-end, DevOps.</span></div></li>
+          <li><time>2026</time><div><b>Semestre à l'étranger</b><span>SeAMK, Seinäjoki, Finlande. Cours en anglais : server-side programming, IA, robotique.</span></div></li>
+          <li><time>Été 2026</time><div><b>Mission humanitaire, Bolivia Digna</b><span>Cochabamba, Bolivie. Deux mois auprès d'enfants défavorisés.</span></div></li>
+          <li><time>2023 – 2025</time><div><b>Cycle préparatoire intégré</b><span>ESAIP, Aix-en-Provence. Major de promotion.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Compétences</h2>
+        <h4>IA &amp; data</h4>
+        <ul class="chips"><li>Machine learning</li><li>Deep learning</li><li>LLM : RAG, LoRA</li><li>Traitement de l'image</li><li>Analyse de données</li></ul>
+        <h4>Langages</h4>
+        <ul class="chips"><li>Python</li><li>Java</li><li>C</li><li>SQL</li><li>JavaScript</li><li>HTML / CSS</li></ul>
+        <h4>Outils</h4>
+        <ul class="chips"><li>NumPy</li><li>Pandas</li><li>Scikit-learn</li><li>Gemini API</li><li>Git / GitHub</li><li>Docker</li><li>Linux</li><li>MariaDB</li><li>MongoDB</li><li>CI/CD</li></ul>
+        <h4>Savoir-être</h4>
+        <ul class="chips"><li>Communication</li><li>Esprit d'équipe</li><li>Leadership</li><li>Négociation</li><li>Rigueur</li><li>Adaptabilité</li></ul>
+        <h4>Hors écran</h4>
+        <ul class="chips"><li>Astronomie</li><li>Volley</li><li>Crochet et couture</li><li>Littérature</li><li>Cuisine</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="cv">
+      <div>
+        <h2 style="margin:0 0 6px">Mon CV, <em class="s">à jour.</em></h2>
+        <p class="mute" style="margin:0">Version 2026, au format PDF.</p>
+      </div>
+      <div class="btns">
+        <a class="btn" href="assets/CV_Elea_PARACHE.pdf" target="_blank" rel="noopener">Ouvrir le CV ↗</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/eleaparache" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn ghost" href="https://github.com/paracheelea" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ EXPÉRIENCES ============ -->
+<div class="view" id="v-experiences" hidden>
+  <section>
+    <h2>Quatre expériences, <em class="s">analysées.</em></h2>
+    <p class="intro">Pour chacune : le contexte, ce que j'ai fait, les compétences que j'ai développées et mises en œuvre, et les compétences métier qu'elle m'a apportées pour ma future vie d'ingénieure.</p>
+  </section>
+  <div id="xps"></div>
+
+  <section>
+    <h2>Autres projets</h2>
+    <div class="grid3" id="more"></div>
+  </section>
+</div>
+
+<!-- ============ ENGAGEMENTS ============ -->
+<div class="view" id="v-engagements" hidden>
+  <section>
+    <h2>M'engager, <em class="s">à côté.</em></h2>
+    <p class="intro">Depuis ma première année, je m'investis chaque année dans une association étudiante. Voici mes engagements bénévoles de l'ING3 et du S7 de l'ING4, et ce qu'ils m'ont appris.</p>
+  </section>
+  <section style="padding-top:32px">
+    <div class="eng" id="eng"></div>
+  </section>
+  <section>
+    <h2>Tout mon parcours associatif</h2>
+    <ul class="tl" id="asso"></ul>
+  </section>
+</div>
+</main>
+
+<footer>
+  <span>Éléa Parache · parache.elea@gmail.com</span>
+  <span><a href="https://www.linkedin.com/in/eleaparache" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/paracheelea" target="_blank" rel="noopener">GitHub</a> · <a href="assets/CV_Elea_PARACHE.pdf" target="_blank" rel="noopener">CV</a></span>
+</footer>
+</div>
+
+<script>
+{
+/* ---------- contenu ---------- */
+const XP = [
+  {
+    t: "Volontaire internationale", org: "Bolivia Digna", where: "Cochabamba, Bolivie", when: "8 juin – 8 août 2026",
+    kind: "Stage humanitaire",
+    ctx: "Bolivia Digna est une ONG lassallienne qui défend les droits des enfants et des familles vulnérables. J'ai travaillé dans ses centres communautaires de Tackoloma et de Mercado Campesino, auprès d'environ 80 enfants, dans une équipe d'éducateurs boliviens et de volontaires de plusieurs pays. Tout se passait en espagnol.",
+    did: [
+      "Aide aux devoirs en mathématiques : j'ai suivi plusieurs élèves pendant des semaines jusqu'à ce qu'ils réussissent seuls leurs divisions euclidiennes.",
+      "Organisation d'une Feria (kermesse) avec les autres volontaires : stands fabriqués avec les enfants en matériaux de récupération, à livrer pour le vendredi.",
+      "Préparation de la mérienda (le goûter) pour 80 enfants sur deux sites, avec un budget strict et moins de sucre.",
+      "Mise en place plus régulière du brossage de dents, accompagnement des enfants chez le dentiste, collectes de déchets.",
+      "Accueil et traduction pour les nouveaux volontaires francophones."
+    ],
+    soft: [
+      ["Adaptabilité", "un autre pays, une autre langue, d'autres codes, des imprévus chaque jour."],
+      ["Patience et écoute active", "la qualité que j'ai le plus développée, pour gagner la confiance d'enfants marqués par la violence."],
+      ["Communication interculturelle", "faire avancer des sujets comme l'hygiène malgré des visions différentes avec les éducateurs."],
+      ["Gestion du stress", "et autonomie, y compris face aux soucis de santé sur place."],
+      ["Espagnol", "pratiqué en immersion totale pendant deux mois."]
+    ],
+    hard: [
+      ["Gestion de projet", "la Feria, de la conception à l'exécution : répartition des tâches, équipe, livrables, échéance."],
+      ["Allocation de ressources limitées", "le budget de la mérienda, les quantités pour deux sites, l'eau à rendre potable."],
+      ["Analyse de cause racine", "un enfant bloqué sur la division l'était en fait sur la soustraction. C'est exactement la démarche du débogage."],
+      ["Amélioration continue", "réunions du lundi (planification) et du vendredi (bilan), comme les rituels d'une équipe agile."],
+      ["Pédagogie", "expliquer simplement une notion complexe, utile pour vulgariser l'IA."]
+    ],
+    take: "Pendant un cercle des émotions, les plus petits ont dit qu'ils voulaient devenir astronautes. J'en retiens que la technique n'a de valeur que si elle sert les gens."
+  },
+  {
+    t: "TimeProof", org: "Hackathon Junction 2026", where: "En équipe de quatre", when: "Novembre 2026",
+    kind: "Lauréate du challenge NVIDIA",
+    ctx: "TimeProof est un site qui détecte les réécritures de l'histoire sur Wikipédia. Nous avons analysé 862 000 versions d'articles et prouvé 97 cas de réécriture, le tout dans le temps très court d'un hackathon.",
+    did: [
+      "Développement du site web de TimeProof.",
+      "Création de la Lens, un bookmarklet JavaScript qui surligne directement sur Wikipédia les passages réécrits.",
+      "Réalisation de la vidéo de démonstration présentée au jury.",
+      "Stack de l'équipe : MariaDB (system-versioned tables), NVIDIA Nemotron (vision), Gemini API, Cloudinary, CI/CD, VPS Hostinger."
+    ],
+    soft: [
+      ["Travail sous pression", "livrer un produit qui marche dans un temps imposé."],
+      ["Priorisation", "choisir ce qui compte pour la démo et couper le reste."],
+      ["Collaboration", "se répartir le travail à quatre et intégrer les briques de chacun."],
+      ["Storytelling", "raconter le projet en vidéo pour convaincre un jury."],
+      ["Anglais", "un événement international, en anglais du début à la fin."]
+    ],
+    hard: [
+      ["Développement web et JavaScript", "un site complet et un outil qui s'injecte dans une page existante."],
+      ["Intégration de modèles d'IA", "LLM via Gemini API et modèle de vision NVIDIA Nemotron."],
+      ["Données versionnées", "exploiter l'historique d'articles avec des tables versionnées MariaDB."],
+      ["Déploiement", "CI/CD et hébergement sur un VPS."],
+      ["Pensée produit", "transformer une analyse de données en outil utilisable par tous."]
+    ],
+    take: "Gagner le challenge NVIDIA m'a prouvé que je sais transformer une idée d'IA en produit concret, et le défendre."
+  },
+  {
+    t: "Assistante webdesigner", org: "JEMENY TECH", where: "La Fare-les-Oliviers", when: "Été 2024",
+    kind: "Job d'été",
+    ctx: "Pendant l'été 2024, j'ai rejoint JEMENY TECH pour faire évoluer son site web, de l'identité visuelle jusqu'aux nouvelles fonctionnalités.",
+    did: [
+      "Conception de la charte graphique du site.",
+      "Refonte complète du design.",
+      "Ajout de nouvelles rubriques et fonctionnalités."
+    ],
+    soft: [
+      ["Créativité", "proposer une identité visuelle cohérente."],
+      ["Écoute du client", "comprendre ce que l'entreprise voulait montrer."],
+      ["Autonomie", "mener la refonte de bout en bout."],
+      ["Communication", "présenter et faire valider des choix de design."]
+    ],
+    hard: [
+      ["Design d'interface (UI/UX)", "hiérarchie, lisibilité, parcours utilisateur."],
+      ["Intégration web", "HTML, CSS et JavaScript."],
+      ["Recueil du besoin", "traduire une demande en fonctionnalités."],
+      ["Identité visuelle", "couleurs, typographies, règles d'usage."]
+    ],
+    take: "C'est là que j'ai compris que je veux concevoir des outils techniques que les gens ont envie d'utiliser. Ce site en est la suite."
+  },
+  {
+    t: "Cloudrobe", org: "Projet Android, ESAIP", where: "En binôme avec Léopold Pichonneau", when: "Novembre – décembre 2026",
+    kind: "Projet de scolarité",
+    ctx: "Cloudrobe est une application Android qui répond à la question « Qu'est-ce que je mets aujourd'hui ? ». On photographie ses vêtements, une IA embarquée sur le téléphone reconnaît la catégorie et retire le fond, puis l'accueil propose chaque jour une tenue complète tirée de sa propre garde-robe, selon la météo d'Angers. Le code compte 26 classes Java, environ 4 900 lignes.",
+    did: [
+      "Constitution du jeu de données et entraînement du modèle de classification d'images (10 catégories de vêtements), exécuté hors ligne sur le téléphone avec LiteRT.",
+      "Comptes utilisateurs avec Firebase Authentication : connexion e-mail et mot de passe, vérification, réinitialisation, données séparées par compte.",
+      "Intégration de l'API météo OpenWeatherMap (requêtes HTTPS, lecture du JSON).",
+      "Écrans de connexion et barre de navigation à trois onglets.",
+      "À deux : le moteur de recommandation, un système de points explicable (+10 par niveau de chaleur d'écart, +15 pour une veste non imperméable sous la pluie, +12 pour une pièce déjà présente dans la tenue précédente), la fusion de nos deux branches et les tests sur un vrai téléphone avec 40 vêtements et 2 comptes."
+    ],
+    soft: [
+      ["Travail en binôme", "12 tâches réparties sur un tableau Kanban GitHub Projects, avec des limites de travail en cours."],
+      ["Esprit critique", "mesurer honnêtement le modèle (7 photos sur 10 bien classées) et identifier où il se trompe : veste en jean, chemise, robe."],
+      ["Persévérance", "fusionner deux branches développées en parallèle en une seule application et un seul modèle de données."],
+      ["Communication technique", "un guide développeur complet et une présentation en anglais."]
+    ],
+    hard: [
+      ["IA embarquée", "entraîner un classifieur d'images et le déployer sur mobile, sans serveur."],
+      ["Développement Android", "Java, Activities et Fragments, Room, CameraX, travail en arrière-plan pour garder l'écran fluide."],
+      ["APIs et authentification", "Firebase, REST, JSON."],
+      ["Algorithme explicable", "une recommandation à base de règles que l'utilisateur comprend grâce à une ligne « Pourquoi »."],
+      ["Confidentialité", "données dans le stockage privé de l'application, séparées par compte."]
+    ],
+    take: "Une IA n'a pas besoin d'être une boîte noire : expliquer pourquoi elle propose une tenue rend l'outil plus fiable pour celui qui l'utilise."
+  }
+];
+const MORE = [
+  ["RAG vs LoRA", "En cours · projet de recherche en équipe", "Spécialiser un LLM sur un domaine métier : comparer un pipeline RAG (embeddings, recherche vectorielle) et un fine-tuning LoRA, en qualité et en coût."],
+  ["Gouvernance des agents IA", "Janv. – juin 2027 · projet entreprise ActivESAIP, Ethivence (Angers)", "Gérer à l'échelle l'identité des agents IA autonomes : qui est chaque agent, pour qui il agit, avec quels droits (IAM, traçabilité)."],
+  ["Stage de découverte, Atos", "Déc. 2019 · Aix-en-Provence", "Première rencontre avec la programmation (Python, Java). Le déclic."]
+];
+const ENG = [
+  {
+    when: "ING3 · sept. 2025 – mai 2026", t: "Responsable Partenariats, puis référente administrative", org: "BDS Aix-en-Provence · 35 heures sur l'année",
+    did: "J'ai rejoint le bureau des sports pour démarcher des partenaires. Après un accident à l'entraînement, l'association a été sanctionnée et gelée jusqu'en octobre. J'ai alors pris en charge un pôle critique : l'administratif, pour regagner la confiance de l'école.",
+    list: [
+      "Base de prospection de 10 à 15 entreprises de la région (dont Naos, Ortec, Sopra Steria), analyse de leur stratégie RSE et mails de partenariat ciblés, avec leur logo sur nos maillots en contrepartie.",
+      "Course contre la montre pour la commission de financement CVEC, à rendre avant le 3 novembre : la CVEC finance 60 % au maximum, le reste devait venir des partenaires.",
+      "Deux rapports par semaine à la direction : le planning prévisionnel le lundi, le bilan des événements et incidents le vendredi.",
+      "Suivi de 100 % des fiches événement, signatures comprises, et participation à la candidature du BDS au TACT, compétition inter-écoles de novembre 2026."
+    ],
+    gain: [["Gestion de crise", "rebondir vite et s'organiser face à une urgence de la structure."], ["Rigueur et régularité", "tenir deux rapports hebdomadaires toute l'année."], ["Résilience", "accepter que la prospection ne donne pas de résultat immédiat sans se décourager."], ["Sens du collectif", "faire passer le besoin de l'association avant mon envie de départ."]],
+    res: "Résultat : un dialogue de confiance restauré avec l'administration, et tous les entraînements et événements déclarés et sécurisés à temps. Cette année m'a montré que je m'épanouis dans la gestion de projet et la structuration plus que dans la vente."
+  },
+  {
+    when: "Fin d'ING3 · été 2026", t: "Mission humanitaire", org: "Bolivia Digna, Bolivie",
+    did: "Deux mois de soutien scolaire, d'animation et de logistique auprès d'enfants défavorisés à Cochabamba.",
+    gain: [["Engagement", "donner de son temps pour une cause."], ["Ouverture", "comprendre une réalité très différente de la mienne."], ["Équipe multiculturelle", "travailler avec des Boliviens et des volontaires de plusieurs pays."]],
+    link: true
+  },
+  {
+    when: "S7 ING4 · 2026 – 2027", t: "Pôle Communication", org: "BDS Angers",
+    did: "Stratégie de communication du bureau des sports, création de contenus et promotion des événements sportifs de l'école.",
+    gain: [["Communication", "adapter un message à un public étudiant."], ["Création de contenus", "visuels et publications, dans la continuité de mon expérience de webdesigner."], ["Régularité", "tenir un rythme de publication et respecter les échéances des événements."]]
+  }
+];
+const ASSO = [
+  ["2026 – 2027", "Pôle Communication", "BDS Angers"],
+  ["Été 2026", "Mission humanitaire", "Bolivia Digna, Bolivie"],
+  ["2025 – 2026", "Responsable Partenariats et référente administrative", "BDS Aix-en-Provence"],
+  ["Automne 2024", "Présidente du Gaming Pôle", "Club de jeux rattaché au BDA, fondé avec quatre camarades : sondage des ING2, nom et couleurs, budget et devis, commission de financement, intégration au BDA, puis stand au marché de Noël"],
+  ["2024 – 2025", "Responsable Événements", "BDA Aix-en-Provence · organisation et logistique d'événements culturels, coordination des bénévoles"],
+  ["2023 – 2024", "Trésorière", "BDA Aix-en-Provence · budget, comptabilité, suivi des subventions et des dépenses"]
+];
+
+/* ---------- rendu ---------- */
+const li = a => a.map(([b, r]) => `<li><b>${b}</b> : ${r}</li>`).join('');
+const nums = ["1", "2", "3", "4"];
+document.getElementById('xps').innerHTML = XP.map((x, i) => `
+  <article class="xp">
+    <div class="meta">
+      <div class="n">${nums[i]}</div>
+      <h3>${x.t}</h3>
+      <p>${x.org}</p><p>${x.where}</p><p>${x.when}</p>
+      <span class="tag">${x.kind}</span>
+    </div>
+    <div>
+      <h4>Contexte</h4><p>${x.ctx}</p>
+      <h4>Ce que j'ai fait</h4><div class="card"><ul>${x.did.map(d => `<li>${d}</li>`).join('')}</ul></div>
+      <div class="two">
+        <div class="card"><h4>Compétences développées et mises en œuvre</h4><ul>${li(x.soft)}</ul></div>
+        <div class="card"><h4>Compétences métier</h4><ul>${li(x.hard)}</ul></div>
+      </div>
+      <p class="take">${x.take}</p>
+    </div>
+  </article>`).join('');
+document.getElementById('more').innerHTML = MORE.map(([t, s, d]) =>
+  `<div class="card"><h3>${t}</h3><small>${s}</small><p>${d}</p></div>`).join('');
+document.getElementById('eng').innerHTML = ENG.map(e => `
+  <div class="card${e.list ? ' wide' : ''}">
+    <span class="when">${e.when}</span>
+    <h3>${e.t}</h3><p class="mute" style="margin:0 0 12px">${e.org}</p>
+    <div class="in"><div>
+    <p>${e.did}</p>
+    ${e.list ? `<ul style="margin:0 0 6px;padding-left:18px">${e.list.map(d => `<li style="font-size:15px;margin-bottom:8px">${d}</li>`).join('')}</ul>` : ''}
+    </div><div>
+    <h4>Ce que ça m'apporte</h4><ul>${li(e.gain)}</ul>
+    ${e.res ? `<p class="mute" style="margin:14px 0 0;font-size:15px">${e.res}</p>` : ''}
+    ${e.link ? '<p style="margin:14px 0 0"><a href="#experiences">Lire l\'analyse complète →</a></p>' : ''}
+    </div></div>
+  </div>`).join('');
+document.getElementById('asso').innerHTML = ASSO.map(([w, t, o]) =>
+  `<li><time>${w}</time><div><b>${t}</b><span>${o}</span></div></li>`).join('');
+
+/* ---------- navigation par onglets ---------- */
+const VIEWS = ['qui-je-suis', 'experiences', 'engagements'];
+const show = () => {
+  const h = location.hash.slice(1);
+  const v = VIEWS.includes(h) ? h : (document.getElementById(h) ? null : 'qui-je-suis');
+  if (!v) return; // ancre interne à la vue courante
+  for (const id of VIEWS) document.getElementById('v-' + id).hidden = id !== v;
+  document.querySelectorAll('.pill a').forEach(a => {
+    if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+};
+addEventListener('hashchange', show); show();
+
+/* ---------- ciel étoilé ---------- */
+const cv = document.getElementById('sky'), cx = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W, H, stars = [], cons = [];
+const rnd = (a, b) => a + Math.random() * (b - a);
+// constellations en coordonnées relatives (0..1) : Grande Ourse, Orion, Petite Ourse
+const SHAPES = [
+  { at: [.08, .62], s: .2, pts: [[0,0],[.18,.06],[.32,.04],[.45,.12],[.48,.3],[.66,.32],[.66,.14]], lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]] },
+  { at: [.82, .55], s: .14, pts: [[0,0],[.5,.05],[.18,.42],[.25,.45],[.32,.48],[.02,.9],[.55,.85]], lines: [[0,2],[1,4],[2,3],[3,4],[2,5],[4,6]] },
+  { at: [.6, .82], s: .1, pts: [[0,0],[.2,.1],[.38,.15],[.55,.1],[.6,.3],[.8,.32],[.75,.12]], lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]] }
+];
+const size = () => {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+  const n = Math.round(W * H / 5200);
+  stars = Array.from({ length: n }, () => ({ x: rnd(0, W), y: rnd(0, H), r: Math.random() < .93 ? rnd(.25, .8) : rnd(.9, 1.4), a: rnd(.12, .6), p: rnd(0, 6.3), s: rnd(.4, 1.4) }));
+  const m = Math.min(W, H) * 1.6;
+  cons = SHAPES.map(c => ({ lines: c.lines, pts: c.pts.map(([x, y]) => [c.at[0] * W + x * c.s * m, c.at[1] * H + y * c.s * m]) }));
+};
+const draw = t => {
+  cx.clearRect(0, 0, W, H);
+  const g = cx.createRadialGradient(W * .7, -H * .2, 0, W * .7, -H * .2, H * 1.2);
+  g.addColorStop(0, 'rgba(70,85,140,.16)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  const off = (scrollY * .04) % H;
+  for (const s of stars) {
+    const a = s.a * (still ? 1 : .65 + .35 * Math.sin(t / 1000 * s.s + s.p));
+    let y = s.y - off; if (y < 0) y += H;
+    cx.globalAlpha = a; cx.fillStyle = '#e8ecff';
+    cx.beginPath(); cx.arc(s.x, y, s.r, 0, 6.283); cx.fill();
+  }
+  cx.globalAlpha = 1;
+  for (const c of cons) {
+    cx.strokeStyle = 'rgba(190,200,255,.07)'; cx.lineWidth = 1; cx.beginPath();
+    for (const [a, b] of c.lines) { cx.moveTo(c.pts[a][0], c.pts[a][1] - off * .5); cx.lineTo(c.pts[b][0], c.pts[b][1] - off * .5); }
+    cx.stroke();
+    cx.fillStyle = 'rgba(230,235,255,.4)';
+    for (const [x, y] of c.pts) { cx.beginPath(); cx.arc(x, y - off * .5, 1.3, 0, 6.283); cx.fill(); }
+  }
+  if (!still) requestAnimationFrame(draw);
+};
+size(); addEventListener('resize', size);
+if (still) { draw(0); addEventListener('scroll', () => draw(0), { passive: true }); addEventListener('resize', () => draw(0)); }
+else requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
